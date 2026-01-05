@@ -11,12 +11,13 @@ export const SocketProvider = ({ children }) => {
   useEffect(() => {
     if (!authService.isAuthenticated()) return;
 
-    const token = localStorage.getItem("token");
-
-    const newSocket = io("/", {
-      auth: { token },
-      transports: ["websocket", "polling"],
-      withCredentials: true
+    const newSocket = io("https://puls-backend-1.onrender.com", {
+      path: "/socket.io",
+      transports: ["websocket"],
+      withCredentials: true,
+      auth: {
+        token: localStorage.getItem("token")
+      }
     });
 
     newSocket.on("connect", () => {
@@ -34,7 +35,7 @@ export const SocketProvider = ({ children }) => {
     return () => {
       newSocket.disconnect();
     };
-  }, [authService.isAuthenticated()]); // 🔥 reconnect after login
+  }, []);
 
   const joinVideoRoom = (videoId) => {
     socket?.emit("join-video-room", videoId);
@@ -46,12 +47,7 @@ export const SocketProvider = ({ children }) => {
 
   return (
     <SocketContext.Provider
-      value={{
-        socket,
-        connected,
-        joinVideoRoom,
-        leaveVideoRoom
-      }}
+      value={{ socket, connected, joinVideoRoom, leaveVideoRoom }}
     >
       {children}
     </SocketContext.Provider>
