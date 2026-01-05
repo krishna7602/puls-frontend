@@ -1,5 +1,5 @@
-export const API_BASE_URL = 'http://localhost:3000/api';
-export const SOCKET_URL = 'http://localhost:3000';
+export const API_BASE_URL = 'https://puls-backend-1.onrender.com/api';
+export const SOCKET_URL = 'https://puls-backend-1.onrender.com';
 
 export const VIDEO_STATUS = {
   UPLOADED: 'uploaded',
