@@ -3,7 +3,7 @@ import React from "react";
 const VideoPlayer = ({ videoId }) => {
   const token = localStorage.getItem("token");
 
-  const streamUrl = `http://localhost:3000/api/videos/${videoId}/stream?token=${token}`;
+  const streamUrl = `https://puls-backend-1.onrender.com/${videoId}/stream?token=${token}`;
 
   return (
     <div className="bg-black rounded-lg overflow-hidden">
